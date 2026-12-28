@@ -1,11 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { getAuthState, type AuthState } from "@/lib/auth";
-
-const LOGGED_OUT: AuthState = { user: null, isAuthenticated: false, isLoading: false };
+import { useAuth } from "@/lib/auth";
 
 export function Header({
   title,
@@ -19,15 +16,7 @@ export function Header({
   showUserMenu?: boolean;
 }) {
   const router = useRouter();
-  // Reading localStorage during render would mismatch the server-rendered
-  // (window-less) markup, so start logged-out and pick up the real state
-  // client-side only, same pattern as the speech-recognition feature
-  // detection on the home page.
-  const [authState, setAuthState] = useState<AuthState>(LOGGED_OUT);
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setAuthState(getAuthState());
-  }, []);
+  const auth = useAuth();
 
   return (
     <header className="flex items-center justify-between h-14 px-4 border-b border-outline shrink-0">
@@ -53,14 +42,12 @@ export function Header({
       </div>
       
       <div className="flex items-center gap-2">
-        {showUserMenu && authState.isAuthenticated && authState.user && (
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-chalk/50 hidden sm:block">
-              {authState.user.name}
-            </span>
-            <div className="w-8 h-8 rounded-full bg-signal flex items-center justify-center text-on-signal text-xs font-medium">
-              {authState.user.name.charAt(0).toUpperCase()}
-            </div>
+        {showUserMenu && auth.status === "signed-in" && (
+          <div
+            title={auth.email}
+            className="w-8 h-8 rounded-full bg-signal flex items-center justify-center text-on-signal text-xs font-medium"
+          >
+            {auth.email.charAt(0).toUpperCase()}
           </div>
         )}
 
@@ -75,28 +62,17 @@ export function Header({
           </Link>
         )}
 
-        {/* Account entry point on top-level pages only — this is the one
-            place in the app that actually links to /login and /admin;
-            without it both pages were reachable only by typing the URL. */}
-        {!back &&
-          (authState.isAuthenticated && authState.user?.isAdmin ? (
-            <Link
-              href="/admin"
-              aria-label="Admin dashboard"
-              title={authState.user.email}
-              className="material-symbols-outlined p-1 rounded-md hover:bg-slate-high text-chalk/70"
-            >
-              admin_panel_settings
-            </Link>
-          ) : !authState.isAuthenticated ? (
-            <Link
-              href="/login"
-              aria-label="Sign in"
-              className="material-symbols-outlined p-1 rounded-md hover:bg-slate-high text-chalk/70"
-            >
-              person
-            </Link>
-          ) : null)}
+        {/* Account entry point, on top-level pages only. /login shows the account once signed in. */}
+        {!back && (
+          <Link
+            href="/login"
+            aria-label={auth.status === "signed-in" ? "Your account" : "Sign in"}
+            title={auth.status === "signed-in" ? auth.email : "Sign in"}
+            className="material-symbols-outlined p-1 rounded-md hover:bg-slate-high text-chalk/70"
+          >
+            {auth.status === "signed-in" ? "account_circle" : "person"}
+          </Link>
+        )}
 
         {onSettings ? (
           <button

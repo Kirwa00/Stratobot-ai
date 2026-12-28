@@ -33,7 +33,7 @@ const QUESTIONS: { q: string; a: string }[] = [
   },
   {
     q: "Where is my strategy saved?",
-    a: "In this browser only. There are no accounts yet, so clearing your browser data or switching devices starts you fresh. Download the file to keep it.",
+    a: "In this browser only, even if you sign in to chat. Clearing your browser data or switching devices starts you fresh. Download the file to keep it.",
   },
   {
     q: "Any other costs?",

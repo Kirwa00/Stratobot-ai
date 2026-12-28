@@ -43,6 +43,45 @@ const SCHEMA = [
     machines jsonb not null default '[]'::jsonb,
     revoked boolean not null default false
   )`,
+  // Sign-in and the chat assistant (user-auth.ts, chat.ts). Deleting a user
+  // deletes their conversations and messages with them.
+  `create table if not exists users (
+    id text primary key,
+    email text not null unique,
+    created_at timestamptz not null default now(),
+    last_seen_at timestamptz not null default now()
+  )`,
+  `create table if not exists login_codes (
+    id text primary key,
+    email text not null,
+    ip_hash text not null,
+    code_hash text not null,
+    created_at timestamptz not null default now(),
+    expires_at timestamptz not null,
+    attempts integer not null default 0,
+    used_at timestamptz
+  )`,
+  `create index if not exists login_codes_email_idx on login_codes (email, created_at desc)`,
+  `create table if not exists conversations (
+    id text primary key,
+    user_id text not null references users (id) on delete cascade,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now(),
+    page text,
+    strategy text
+  )`,
+  `create index if not exists conversations_updated_idx on conversations (updated_at desc)`,
+  `create table if not exists messages (
+    id bigserial primary key,
+    conversation_id text not null references conversations (id) on delete cascade,
+    role text not null,
+    content text not null,
+    is_question boolean not null default false,
+    strategy text,
+    created_at timestamptz not null default now()
+  )`,
+  `create index if not exists messages_conversation_idx on messages (conversation_id, id)`,
+  `create index if not exists messages_created_idx on messages (created_at desc)`,
 ];
 
 // One connection per server process. Next bundles route handlers and pages
