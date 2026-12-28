@@ -15,11 +15,12 @@
     "dist:linux": "electron-builder --linux dir --publish never"
   },
   "devDependencies": {
-    "electron": "38.8.6",
-    "electron-builder": "26.0.12"
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
   },
   "build": {
     "appId": "trade.stratobot.desktop",
+    "publish": null,
     "productName": "StratoBot",
     "files": [
       "main.js",
