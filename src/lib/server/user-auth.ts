@@ -1,5 +1,5 @@
 import { createHmac, randomInt, randomUUID, timingSafeEqual } from "node:crypto";
-import { getDb, type Db } from "./db";
+import { databaseMode, getDb, type Db } from "./db";
 import { sendLoginCode } from "./email";
 
 // Visitor sign-in: a 6-digit code sent by email, then a signed session cookie.
@@ -39,6 +39,11 @@ function equal(a: string, b: string): boolean {
 /** Everything sign-in needs is present. */
 export function signInReady(): boolean {
   return Boolean(secret()) && (Boolean(process.env.RESEND_API_KEY) || process.env.NODE_ENV !== "production");
+}
+
+/** Sign-in, the AI and the database are all configured, so the chat can be offered. */
+export function chatReady(): boolean {
+  return signInReady() && Boolean(process.env.ANTHROPIC_API_KEY) && databaseMode() !== "none";
 }
 
 export function normalizeEmail(input: unknown): string | null {

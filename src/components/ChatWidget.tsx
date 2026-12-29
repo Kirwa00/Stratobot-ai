@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Button } from "@/components/Button";
 import { SignInForm } from "@/components/SignInForm";
-import { setSignedOut, useAuth } from "@/lib/auth";
+import { setSignedOut, useAuth, useChatAvailable } from "@/lib/auth";
 import { useStrategyStore } from "@/lib/store";
 
 // The StratoBot assistant, on every page except admin and sign-in. Signed-in
@@ -38,7 +38,8 @@ export function ChatWidget() {
   const path = usePathname() ?? "/";
   const [open, setOpen] = useState(false);
   const launcher = useRef<HTMLButtonElement>(null);
-  if (path.startsWith("/admin") || path === "/login") return null;
+  const available = useChatAvailable();
+  if (!available || path.startsWith("/admin") || path === "/login") return null;
   const raised = BOTTOM_BAR.some((r) => path === r || path.startsWith(`${r}/`));
 
   function close() {

@@ -10,6 +10,7 @@ export type AuthState = { status: "loading" } | { status: "signed-out" } | { sta
 
 const LOADING: AuthState = { status: "loading" };
 let state: AuthState = LOADING;
+let chatOn = false;
 let asked = false;
 const listeners = new Set<() => void>();
 
@@ -34,9 +35,10 @@ async function load() {
     // storage blocked
   }
   try {
-    const { email } = (await (await fetch("/api/auth/me")).json()) as { email: string | null };
+    const { email, chat } = (await (await fetch("/api/auth/me")).json()) as { email: string | null; chat: boolean };
+    chatOn = chat;
     // A sign-in that finished while this was in flight wins.
-    if (state === LOADING) set(email ? { status: "signed-in", email } : { status: "signed-out" });
+    set(state !== LOADING ? state : email ? { status: "signed-in", email } : { status: "signed-out" });
   } catch {
     if (state === LOADING) setSignedOut();
   }
@@ -58,6 +60,15 @@ export function useAuth(): AuthState {
     subscribe,
     () => state,
     () => LOADING
+  );
+}
+
+/** False until the server says the chat is configured, so visitors never see a button that can't work. */
+export function useChatAvailable(): boolean {
+  return useSyncExternalStore(
+    subscribe,
+    () => chatOn,
+    () => false
   );
 }
 

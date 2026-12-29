@@ -4,7 +4,7 @@ import { conversationsCsv, csvCell, deleteVisitor, getConversation, listConversa
 import { systemPrompt, type AssistantReply, type ChatTurn } from "./assistant";
 import { MAX_PER_USER_PER_DAY, latestConversation, sendMessage } from "./chat";
 import { getDb, resetDbForTests, type Db } from "./db";
-import { createUserSession, finishSignIn, normalizeEmail, readUserSession, startSignIn, userFromCookie } from "./user-auth";
+import { chatReady, createUserSession, finishSignIn, normalizeEmail, readUserSession, startSignIn, userFromCookie } from "./user-auth";
 
 let db: Db;
 beforeEach(async () => {
@@ -135,6 +135,21 @@ test("deleting a visitor removes everything and signs them out", async () => {
   assert.equal(await deleteVisitor(db, user.id), true);
   for (const t of ["users", "conversations", "messages", "login_codes"]) assert.equal((await db.query(`select 1 from ${t}`)).length, 0, t);
   assert.equal(await userFromCookie(cookie, db), null);
+});
+
+test("the chat is only offered when everything it needs is configured", () => {
+  const env = process.env as Record<string, string | undefined>;
+  const names = ["NODE_ENV", "ANTHROPIC_API_KEY", "RESEND_API_KEY", "SESSION_SECRET", "DATABASE_URL"];
+  const saved = names.map((n) => env[n]);
+  for (const n of names) env[n] = "x";
+  env.NODE_ENV = "production";
+  assert.equal(chatReady(), true);
+  for (const n of names.slice(1)) {
+    delete env[n];
+    assert.equal(chatReady(), false, n);
+    env[n] = "x";
+  }
+  names.forEach((n, i) => (saved[i] === undefined ? delete env[n] : (env[n] = saved[i])));
 });
 
 test("CSV cells can't run as spreadsheet formulas", () => {
