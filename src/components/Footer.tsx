@@ -38,6 +38,7 @@ const GROUPS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/blog", label: "Blog" },
       { href: "/resources", label: "Resources" },
       { href: "/feedback", label: "Feedback" },
+      { href: "/privacy", label: "Privacy" },
       { href: "https://www.youtube.com/@emmanuelkirwa6621", label: "YouTube" },
     ],
   },

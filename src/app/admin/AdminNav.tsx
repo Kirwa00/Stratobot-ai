@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 const LINKS = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/payments", label: "Payments" },
+  { href: "/admin/conversations", label: "Conversations" },
   { href: "/admin/settings", label: "Settings" },
   { href: "/admin/blocks", label: "Blocks" },
 ];

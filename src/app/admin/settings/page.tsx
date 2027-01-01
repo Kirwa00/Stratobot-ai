@@ -83,8 +83,23 @@ export default function AdminSettings() {
         <dl className="rounded-lg border border-outline divide-y divide-outline text-sm">
           <Row
             k="AI strategy reader (ANTHROPIC_API_KEY)"
-            v={process.env.ANTHROPIC_API_KEY ? "Set" : "Missing: typed strategies use the basic parser; videos can't be read"}
+            v={process.env.ANTHROPIC_API_KEY ? "Set" : "Missing: typed strategies use the basic parser; videos and the chat assistant are off"}
             ok={!!process.env.ANTHROPIC_API_KEY}
+          />
+          <Row
+            k="Sign-in emails (RESEND_API_KEY)"
+            v={process.env.RESEND_API_KEY ? "Set" : "Missing: visitors can't sign in or chat"}
+            ok={!!process.env.RESEND_API_KEY}
+          />
+          <Row
+            k="Chat transcripts (TRANSCRIPT_EMAIL)"
+            v={process.env.TRANSCRIPT_EMAIL || "Not set: chats are saved here but not emailed to you"}
+            ok
+          />
+          <Row
+            k="Visitor sessions (SESSION_SECRET)"
+            v={process.env.SESSION_SECRET ? "Set" : "Missing: visitors can't sign in or chat"}
+            ok={!!process.env.SESSION_SECRET}
           />
           <Row k="Admin sign-in (ADMIN_PASSWORD)" v={process.env.ADMIN_PASSWORD ? "Set" : "Missing"} ok={!!process.env.ADMIN_PASSWORD} />
           <Row

@@ -23,6 +23,7 @@ const PATHS = [
   "/vps",
   "/prop-firms",
   "/feedback",
+  "/privacy",
   "/login",
   "/tools",
   "/tools/position-size-calculator",

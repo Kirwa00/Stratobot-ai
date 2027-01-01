@@ -4,7 +4,7 @@ import { LoginClient } from "./LoginClient";
 
 export const metadata = buildMetadata({
   title: "Sign in — StratoBot AI",
-  description: "Sign in or create a StratoBot account to save your strategies and pick up where you left off.",
+  description: "Sign in with your email to chat with the StratoBot assistant and pick up your last conversation. No password needed.",
   path: "/login",
 });
 

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { DM_Serif_Display, Geist, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { StrategyProvider } from "@/lib/store";
+import { ChatWidget } from "@/components/ChatWidget";
 import { PageShell } from "@/components/PageShell";
 import "./globals.css";
 
@@ -100,6 +101,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col font-body">
         <StrategyProvider>
           <PageShell>{children}</PageShell>
+          <ChatWidget />
         </StrategyProvider>
         <Analytics />
       </body>
