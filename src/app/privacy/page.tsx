@@ -14,7 +14,7 @@ export const metadata = buildMetadata({
 const SECTIONS: { title: string; body: ReactNode }[] = [
   {
     title: "When you sign in and chat",
-    body: "We save your email address, your messages, the assistant's replies, any strategy summary, the page you started on and the times. The StratoBot team reads conversations to answer questions and improve the product. Please don't share passwords, card details, M-Pesa PINs or broker logins in the chat.",
+    body: "We save your email address, your messages, the assistant's replies, any strategy summary, the page you started on and the times. The StratoBot team reads conversations, and gets a copy by email, to answer questions and improve the product. Please don't share passwords, card details, M-Pesa PINs or broker logins in the chat.",
   },
   {
     title: "When you build a strategy",
@@ -30,7 +30,7 @@ const SECTIONS: { title: string; body: ReactNode }[] = [
   },
   {
     title: "Companies that process this for us",
-    body: "Vercel (hosting and site statistics), Neon (database), Anthropic (the AI behind the assistant and strategy reader), Resend (sign-in emails) and PayHero (M-Pesa payments). They may process data outside Kenya. We don't sell your data.",
+    body: "Vercel (hosting and site statistics), Neon (database), Anthropic (the AI behind the assistant and strategy reader), Resend and Google (email) and PayHero (M-Pesa payments). They may process data outside Kenya. We don't sell your data.",
   },
   {
     title: "How long we keep it, and your choices",
@@ -56,7 +56,7 @@ export default function PrivacyPage() {
         <div>
           <h1 className="font-display text-2xl text-chalk mb-2">Privacy</h1>
           <p className="text-sm text-chalk/70 leading-relaxed">
-            What StratoBot saves, why, and how to have it deleted. Last updated 28 December 2026.
+            What StratoBot saves, why, and how to have it deleted. Last updated 1 January 2027.
           </p>
         </div>
         {SECTIONS.map((s) => (

@@ -70,6 +70,8 @@ const SCHEMA = [
     page text,
     strategy text
   )`,
+  // The newest message already emailed to the owner (transcripts.ts).
+  `alter table conversations add column if not exists emailed_to bigint not null default 0`,
   `create index if not exists conversations_updated_idx on conversations (updated_at desc)`,
   `create table if not exists messages (
     id bigserial primary key,

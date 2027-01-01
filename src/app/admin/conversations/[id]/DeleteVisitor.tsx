@@ -26,6 +26,7 @@ export function DeleteVisitor({ userId, email }: { userId: string; email: string
       <Button variant="danger-ghost" size="sm" disabled={state === "busy"} onClick={remove}>
         {state === "busy" ? "Deleting…" : "Delete this visitor's data"}
       </Button>
+      <p className="text-xs text-chalk/60 mt-2">Transcripts already emailed to you stay in your inbox. Delete those there.</p>
       {state === "failed" && (
         <p role="alert" className="text-sm text-sell mt-2">
           Couldn&apos;t delete. Try again.
